@@ -1,0 +1,22 @@
+class Employee:
+    company = "Tech solution"
+    def __init__(self,name,salary):
+        self.name = name
+        self.salary = salary
+    def show_detail(self):
+        print(f"name:{self.name},salary:{self.salary},company:{self.company}")
+    @classmethod
+    def change_company(cls,new_company):
+        cls.company = new_company
+    @classmethod
+    def from_string(cls,emp_str):
+         name,salary = emp_str.split("-")
+         return cls(name,int(salary))
+emp1 = Employee("rahul",45000)
+emp1.show_detail()
+emp2 = Employee.from_string("sakshi-55000")
+emp2.show_detail()
+Employee.change_company("Global Tech")
+
+emp1.show_detail()
+emp2.show_detail()
