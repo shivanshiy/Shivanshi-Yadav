@@ -1,0 +1,77 @@
+class Node:
+      def __init__(self,data):
+          self.data = data
+          self.next = None
+first = Node(10)
+second = Node(20)
+third = Node(30)
+forth = Node(40)   
+first.next =second
+second.next = third
+third.next = forth
+head = first
+def _delete_at_begning(head):
+     head = head.next
+     current = head
+     return head
+     
+head =_delete_at_begning(head)
+current = head
+
+while current is not None:
+      print(current.data,end="->")
+      current = current.next
+print("None")
+def _delete_at_index(head,index):
+     if index<0:
+        print("invalid index")
+     if index == 0:
+        return head.next
+     current = head
+     count = 0
+     while current is not None and count <index-1:
+           current = current.next
+           count += 1
+     current.next = current.next.next
+          
+     return head
+head = _delete_at_index(head,1)
+current = head
+while current is not None:
+      print(current.data,end="->")
+      current = current.next
+print("None")
+def _delete_at_end(head,index):
+        
+    current = head
+    count =0
+    while current is not None and  count<index-1:
+          current = current.next
+          count+= 1
+    current.next = None 
+    return head
+head =_delete_at_end(head,0)
+current = head
+while current is not None:
+      print(current.data,end ="->")
+      current = current.next
+print("None")
+def _insertion_at_end(head):
+    new_node = Node(50)
+    if head is None:
+        return new_node
+    current = head
+    count = 0
+    while current.next is not None:
+          current = current.next
+    current.next = new_node
+    return head
+head =_insertion_at_end(head)
+current = head
+while current is not None:
+      print(current.data,end="->")
+      current = current.next
+print("None")
+      
+              
+      
