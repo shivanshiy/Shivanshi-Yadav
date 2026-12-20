@@ -1,0 +1,50 @@
+class stack:
+    def __init__(self):
+        self.items = []
+    def isempty(self):
+        return len(self.items)== 0
+    def push(self,val):
+        self.items.append(val)
+    def pop(self):
+        if not self.isempty():
+            return self.items.pop()
+        return None
+    def peek(self):
+        if not self.isempty():
+            return self.items[-1]
+        return None
+def priorty(op):
+    if op == '+' or op == '-':
+        return 1
+    elif op == '*' or op == '/':
+        return 2
+    elif op == '^':
+        return 3
+    return 0
+def _infix_to_postfix(expression):
+    s = stack()
+    postfix = ""
+    for ch in expression:
+        if ch.isalnum():
+            postfix += ch
+        elif ch == "(":
+            s.push(ch)
+        elif ch == ")":
+            while not s.isempty() and s.peek() != "(":
+                postfix += s.pop()
+            s.pop()
+        else:
+            while not s.isempty() and priorty(s.peek()) >= priorty(ch):
+                postfix += s.pop()
+            s.push(ch)
+
+    while not s.isempty():
+        postfix += s.pop()
+
+    return postfix
+expression1 = "A+B*C"
+expression2 = "A*(B+C)*C"
+expression3 = "(A+B+C)/D"
+print(_infix_to_postfix(expression1)) 
+print(_infix_to_postfix(expression2))
+print(_infix_to_postfix(expression3))
