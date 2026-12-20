@@ -1,0 +1,19 @@
+def is_balanced(expression):
+    stack = []
+    for ch in expression:
+        if ch == "(" or ch == "{" or ch == "[":
+            stack.append(ch)
+        elif ch == ")" or ch == "}" or ch == "]":
+             if len(stack)== 0:
+                 return False
+             top = stack.pop()
+             if (ch == "(" and top !=")")or \
+                ( ch == "{" and top != "}") or \
+                ( ch == "["and top != "]"):
+                return False
+    return len(stack)== 0
+expression1 = "([{)]}"
+                 
+expression2 = "(}){}{"
+print(is_balanced(expression1))
+print(is_balanced(expression2))
